@@ -1,13 +1,4 @@
-from otree.api import (
-    BaseConstants,
-    BaseGroup,
-    BasePlayer,
-    BaseSubsession,
-    Page,
-    WaitPage,
-    models,
-)
-
+from otree.api import (BaseConstants, BaseGroup, BasePlayer, BaseSubsession, Page, WaitPage, models)
 from . import quiz
 
 doc = """
@@ -66,3 +57,4 @@ page_sequence = [
     ControlQuestion,
     CQWaitPage,
 ]
+

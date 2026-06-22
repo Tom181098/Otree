@@ -15,6 +15,41 @@ SESSION_CONFIGS = [
         ],
         num_demo_participants=3,
     ),
+    dict(
+        name="contest_proportional",
+        app_sequence=[
+            "contest_proportional"
+        ],
+        num_demo_participants=2,
+    ),
+    dict(
+        name="encryption_notrandom",
+        app_sequence=[
+            "encryption_notrandom"
+        ],
+        num_demo_participants=2,
+    ),
+    dict(
+        name="encryption",
+        app_sequence=[
+            "encryption"
+        ],
+        num_demo_participants=2,
+    ),
+    dict(
+        name="contest_allpay",
+        app_sequence=[
+            "contest_allpay"
+        ],
+        num_demo_participants=2,
+    ),
+dict(
+        name="contest_lottery",
+        app_sequence=[
+            "contest_lottery"
+        ],
+        num_demo_participants=2,
+    )
 ]
 
 # if you set a property in SESSION_CONFIG_DEFAULTS, it will be inherited by all configs
@@ -28,8 +63,8 @@ SESSION_CONFIG_DEFAULTS = dict(
     doc=""
 )
 
-PARTICIPANT_FIELDS = []
-SESSION_FIELDS = []
+PARTICIPANT_FIELDS = ['task_start_time']
+SESSION_FIELDS = ['contest_paid_round']
 
 # ISO-639 code
 # for example: de, fr, ja, ko, zh-hans

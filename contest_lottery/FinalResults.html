@@ -1,0 +1,42 @@
+{{ block title }}
+    Final Results
+{{ endblock }}
+
+{{ block content }}
+
+    <p>You have completed all {{ C.NUM_ROUNDS }} rounds.</p>
+
+    <p>
+        At the end of the experiment, one of the three rounds was randomly selected for payment.
+    </p>
+
+    <p>
+        The selected round is: <strong>Round {{ paid_round }}</strong>.
+    </p>
+
+    <p>
+        Your payoff from the selected round is:
+        <strong>{{ paid_payoff }}</strong>.
+    </p>
+
+    <table class="table">
+        <tr>
+            <th>Round</th>
+            <th>Tickets purchased</th>
+            <th>Prize received</th>
+            <th>Payoff</th>
+        </tr>
+
+        {{ for p in all_rounds }}
+            <tr>
+                <td>{{ p.round_number }}</td>
+                <td>{{ p.tickets }}</td>
+                <td>{{ p.prize }}</td>
+                <td>{{ p.payoff }}</td>
+            </tr>
+        {{ endfor }}
+    </table>
+
+    {{ next_button }}
+
+{{ endblock }}

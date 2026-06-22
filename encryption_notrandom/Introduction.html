@@ -1,0 +1,34 @@
+{{ block title }}
+    Experiment #2: Encryption Task — Instructions
+{{ endblock }}
+
+{{ block content }}
+    <p>
+        You will be asked to complete an encryption task in this part of the experiment.
+    </p>
+    <p>
+        On the computer screen, you will be presented with a series of 5-letter words as well as a look-up table. In each look-up table, each letter of the alphabet will have a number assigned to it.
+    </p>
+    <p>
+        <b>Your main task is to substitute each letter of the word with the corresponding number based on the look-up table.</b>
+    </p>
+
+    <img src="{{ static '2.png' }}" alt="Worked example: ELPPA encodes to 22 15 11 11 26" class="img-fluid my-3">
+
+    <p>
+        You have <b>5 minutes</b> to encode as many words as possible. You will be presented with a new word and a different look-up table after you complete each word.
+    </p>
+    <p>
+        All participants in the experiment will be provided with the same set of words and same set of look-up tables in the same sequence.
+    </p>
+    <p>
+        For each word you have encoded correctly, you will be rewarded with <b>{{ C.PAYMENT_PER_WORD }}</b>. You will not receive any reward for incorrect answers.
+    </p>
+
+    <p>
+        <b>Important:</b> when typing your answer, please put a <b>space</b> between
+        each number (for example: <b>22 15 11 11 26</b>).
+    </p>
+
+    {{ next_button }}
+{{ endblock }}
