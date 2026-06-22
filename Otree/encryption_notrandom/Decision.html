@@ -1,0 +1,31 @@
+{{ block title }}
+    Encode the word ({{ player.round_number }})
+{{ endblock }}
+
+{{ block content }}
+    <p>Replace each letter with its number from the table below, separated by spaces.</p>
+
+    <p style="font-size: 1.5em;">Word to encode: <b>{{ word }}</b></p>
+
+    <table class="table table-bordered text-center">
+        <tr>
+            {{ for letter, number in top_row }}<td><b>{{ letter }}</b></td>{{ endfor }}
+        </tr>
+        <tr>
+            {{ for letter, number in top_row }}<td>{{ number }}</td>{{ endfor }}
+        </tr>
+        <tr>
+            {{ for letter, number in bottom_row }}<td><b>{{ letter }}</b></td>{{ endfor }}
+        </tr>
+        <tr>
+            {{ for letter, number in bottom_row }}<td>{{ number }}</td>{{ endfor }}
+        </tr>
+    </table>
+
+    {{ formfields }}
+
+    <p>
+        <button class="btn btn-primary" name="skipped" value="False">Submit answer</button>
+        <button class="btn btn-secondary" name="skipped" value="True">Skip this word</button>
+    </p>
+{{ endblock }}

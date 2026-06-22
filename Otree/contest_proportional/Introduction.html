@@ -1,0 +1,48 @@
+{{ block title }}
+    Experiment #1: Chosen-Effort Contest — Instructions
+{{ endblock }}
+
+{{ block content }}
+    <p>
+        In this part of the experiment, you will be paired with another participant.
+        Both of you will take part in <b>{{ C.NUM_ROUNDS }} rounds</b> of a decision task.
+        You will be randomly matched with another participant in each round.
+    </p>
+    <p>
+        In each round, both of you will each be given an endowment of <b>{{ C.ENDOWMENT }}</b>.
+        Each ticket costs <b>{{ C.TICKET_COST }}</b>. You keep any endowment you do not spend.
+    </p>
+    <p>
+        You and your partner simultaneously choose how many tickets to purchase.
+        The prize of <b>{{ C.PRIZE }}</b> will be <b>divided proportionally</b> based on how
+        many tickets you and your partner purchase, according to this formula:
+    </p>
+
+    \[
+        \text{Your share of the prize} \;=\;
+        \frac{t_i}{t_i + t_j} \times \text{£8}
+    \]
+
+    <p>
+        where \( t_i \) is the number of tickets you buy and \( t_j \) is the number your
+        partner buys. The more tickets you buy relative to your partner, the larger your
+        share of the prize. If neither of you purchases any tickets, the prize is divided
+        equally (you each receive £4).
+    </p>
+    <p>
+        Your payoff = {{ C.ENDOWMENT }} − ({{ C.TICKET_COST }} × tickets you buy) +
+        your share of the prize.
+    </p>
+    <p>
+        At the end, <b>1 of the {{ C.NUM_ROUNDS }} rounds</b> is chosen at random to pay you.
+        You receive feedback after each round.
+    </p>
+
+    {{ next_button }}
+{{ endblock }}
+
+{{ block scripts }}
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{{ endblock }}
