@@ -1,0 +1,68 @@
+{{ block title }}
+    Encoding word number {{ player.round_number }}
+{{ endblock }}
+
+
+{{ block styles }}
+<style>
+    .otree-timer {
+        display: none;
+    }
+    .word {
+        color: dodgerblue;
+        font-size: 2.5rem;
+        font-family: "Comic Sans MS"
+    }
+
+</style>
+
+{{ endblock }}
+
+{{ block content }}
+
+<div class="row justify-content-center timer-block">
+    <div class="col text-center p-2">
+        You have &#9203; <span class="otree-timer__time-left fw-bold"></span> remaining to encrypt words.
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr class="text-center fw-bold">
+            {{ for letter in subsession.lookup_dict.keys }}
+            <td>{{ letter }}</td>
+            {{ endfor }}
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-center">
+            {{ for value in subsession.lookup_dict.values }}
+            <td>{{ value }}</td>
+            {{ endfor }}
+        </tr>
+    </tbody>
+</table>
+
+
+<div class="row">
+    <div class="col-12 text-center word">
+        {{ subsession.word }}
+    </div>
+
+</div>
+
+<div class="row justify-content-center">
+    {{ for field in player.response_fields }}
+        <div class="col-2">
+        <input type="number" class="form-control" inputmode="numeric" id="id_{{field}}" min="0" name="{{field}}" required value="">
+        </div>
+    {{ endfor }}
+</div>
+
+<div class="row justify-content-center p-3">
+    <div class="col-4">
+        <button class="otree-btn-next btn btn-primary w-100">Confirm my coding</button>
+    </div>
+</div>
+
+{{ endblock }}

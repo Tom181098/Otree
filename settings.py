@@ -30,9 +30,9 @@ SESSION_CONFIGS = [
         num_demo_participants=2,
     ),
     dict(
-        name="encryption",
+        name="encryption_random",
         app_sequence=[
-            "encryption"
+            "encryption_random"
         ],
         num_demo_participants=2,
     ),
@@ -49,6 +49,27 @@ dict(
             "contest_lottery"
         ],
         num_demo_participants=2,
+    ),
+dict(
+        name="contest",
+        app_sequence=[
+            "contest"
+        ],
+        num_demo_participants=2,
+    ),
+dict(
+        name="encryption_class",
+        app_sequence=[
+            "encryption_class"
+        ],
+        num_demo_participants=1,
+    ),
+dict(
+        name="summary",
+        app_sequence=[
+            "summary"
+        ],
+        num_demo_participants=1,
     )
 ]
 

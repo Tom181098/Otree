@@ -1,10 +1,19 @@
 from otree.api import *
-from . import words
-import time
 import random
+import string
+import time
+
+random.seed(42)
+
+TABLE = {letter: 26 - i for i, letter in enumerate(string.ascii_uppercase)}
+
+WORD_LIST = [
+    ''.join(random.choices(string.ascii_uppercase, k=5))
+    for _ in range(50)
+]
 
 doc = """
-encryption_notrandom test
+encryption_random test
 """
 
 def correct_answer(word, table):
@@ -14,28 +23,27 @@ def correct_answer(word, table):
     return ' '.join(numbers)
 
 class C(BaseConstants):
-    NAME_IN_URL = 'encryption'
+    NAME_IN_URL = 'encryption_random'
     PLAYERS_PER_GROUP = None
-    NUM_ROUNDS = 50
+    NUM_ROUNDS = len(WORD_LIST)
     PAYMENT_PER_WORD = cu(0.10)
     TIME_LIMIT_SECONDS = 300
-
-
 
 class Subsession(BaseSubsession):
     pass
 
-
 class Group(BaseGroup):
     pass
 
-
 class Player(BasePlayer):
-    word = models.StringField()
-    practice_answer = models.StringField(label="Enter the encoded number sequence:", blank=True)
     answer = models.StringField(label="Enter the encoded number sequence:", blank=True)
+    word = models.StringField()
+
     is_correct = models.BooleanField(initial=False)
+    is_incorrect = models.BooleanField(initial=False)
     skipped = models.BooleanField(initial=False)
+    skip_clicked = models.BooleanField(initial=False)
+
     spaces_format = models.StringField(
         label="The word RED should be encoded as 9, 22, 23. How should you type your answer?",
         choices=['9 22 23', '92223', '9-22-23'],
@@ -43,17 +51,20 @@ class Player(BasePlayer):
     )
 
 def creating_session(subsession: Subsession):
-    if C.NUM_ROUNDS > len(words.word_list):
-        raise Exception("NUM_ROUNDS cannot be larger than the number of words in words.word_list.")
+    if C.NUM_ROUNDS > len(WORD_LIST):
+        raise Exception("NUM_ROUNDS cannot be larger than the number of words in WORD_LIST.")
 
     for player in subsession.get_players():
-        randomized_words = words.word_list.copy()
+        if 'word_order' not in player.participant.vars:
+            randomized_words = WORD_LIST.copy()
 
-        seed = f'{subsession.session.code}-{player.participant.id_in_session}'
-        rng = random.Random(seed)
-        rng.shuffle(randomized_words)
+            seed = f'{subsession.session.code}-{player.participant.id_in_session}'
+            rng = random.Random(seed)
+            rng.shuffle(randomized_words)
 
-        player.word = randomized_words[player.round_number - 1]
+            player.participant.vars['word_order'] = randomized_words
+
+        player.word = player.participant.vars['word_order'][player.round_number - 1]
 
 
 # PAGES
@@ -77,7 +88,7 @@ class SpaceCheck(Page):
 
 class Comprehension(Page):
     form_model = 'player'
-    form_fields = ['practice_answer']
+    form_fields = ['answer']
 
     @staticmethod
     def is_displayed(player: Player):
@@ -86,13 +97,8 @@ class Comprehension(Page):
     @staticmethod
     def vars_for_template(player: Player):
         word = 'CHAIR'
-        table = {
-            'A': 26, 'B': 25, 'C': 24, 'D': 23, 'E': 22, 'F': 21, 'G': 20,
-            'H': 19, 'I': 18, 'J': 17, 'K': 16, 'L': 15, 'M': 14, 'N': 13,
-            'O': 12, 'P': 11, 'Q': 10, 'R': 9, 'S': 8, 'T': 7, 'U': 6,
-            'V': 5, 'W': 4, 'X': 3, 'Y': 2, 'Z': 1,
-        }
-        pairs = list(table.items())
+        #table = {letter: 26 - i for i, letter in enumerate(string.ascii_uppercase)}
+        pairs = list(TABLE.items())
         top_row = pairs[:13]
         bottom_row = pairs[13:]
         return dict(word=word, top_row=top_row, bottom_row=bottom_row)
@@ -100,14 +106,9 @@ class Comprehension(Page):
     @staticmethod
     def error_message(player: Player, values):
         word = 'CHAIR'
-        table = {
-            'A': 26, 'B': 25, 'C': 24, 'D': 23, 'E': 22, 'F': 21, 'G': 20,
-            'H': 19, 'I': 18, 'J': 17, 'K': 16, 'L': 15, 'M': 14, 'N': 13,
-            'O': 12, 'P': 11, 'Q': 10, 'R': 9, 'S': 8, 'T': 7, 'U': 6,
-            'V': 5, 'W': 4, 'X': 3, 'Y': 2, 'Z': 1,
-        }
-        correct = correct_answer(word, table)
-        submitted = ' '.join(values['practice_answer'].split())
+        #table = {letter: 26 - i for i, letter in enumerate(string.ascii_uppercase)}
+        correct = correct_answer(word, TABLE)
+        submitted = ' '.join(values['answer'].split())
         if submitted != correct:
             return "That's not quite right. Look up each letter in the table and try again."
 
@@ -118,18 +119,19 @@ class Ready(Page):
 
 class Decision(Page):
     form_model = 'player'
-    form_fields = ['answer']
+    form_fields = ['answer', 'skip_clicked']
 
     @staticmethod
     def get_timeout_seconds(player: Player):
         participant = player.participant
-        # On the very first round, record when the task started.
+
         if player.round_number == 1 and 'task_start_time' not in participant.vars:
             participant.vars['task_start_time'] = time.time()
+
         start = participant.vars['task_start_time']
         elapsed = time.time() - start
         remaining = C.TIME_LIMIT_SECONDS - elapsed
-        return remaining
+        return max(1, int(remaining))
 
     @staticmethod
     def is_displayed(player: Player):
@@ -147,7 +149,7 @@ class Decision(Page):
     @staticmethod
     def vars_for_template(player: Player):
         word = player.word
-        pairs = list(words.TABLE.items())
+        pairs = list(TABLE.items())
         top_row = pairs[:13]
         bottom_row = pairs[13:]
         return dict(word=word, top_row=top_row, bottom_row=bottom_row)
@@ -155,22 +157,38 @@ class Decision(Page):
     @staticmethod
     def before_next_page(player: Player, timeout_happened):
         word = player.word
-        correct = correct_answer(word, words.TABLE)
+        correct = correct_answer(word, TABLE)
         submitted = ' '.join((player.answer or '').split())
-        if submitted == '':
+
+        clicked_skip = player.skip_clicked
+
+        player.skipped = False
+        player.is_correct = False
+        player.is_incorrect = False
+        player.payoff = cu(0)
+
+        if clicked_skip or submitted == '':
             player.skipped = True
-            player.is_correct = False
-        else:
-            player.skipped = False
-            player.is_correct = (submitted == correct)
-        if player.is_correct:
+            player.answer = ''
+
+        elif submitted == correct:
+            player.is_correct = True
             player.payoff = C.PAYMENT_PER_WORD
+
+        else:
+            player.is_incorrect = True
 
 class TimeUp(Page):
     @staticmethod
     def is_displayed(player: Player):
-        # Show once, on the last round the participant actually reaches.
-        return player.round_number == C.NUM_ROUNDS
+        participant = player.participant
+        start = participant.vars.get('task_start_time')
+
+        if start is None:
+            return False
+
+        elapsed = time.time() - start
+        return player.round_number == C.NUM_ROUNDS and elapsed >= C.TIME_LIMIT_SECONDS
 
 class MyPage(Page):
     pass
@@ -188,14 +206,20 @@ class Results(Page):
     @staticmethod
     def vars_for_template(player: Player):
         all_rounds = player.in_all_rounds()
+
         total_correct = sum(1 for p in all_rounds if p.is_correct)
-        total_skipped = sum(1 for p in all_rounds if p.skipped)
+        total_incorrect = sum(1 for p in all_rounds if p.is_incorrect)
+        total_skipped = sum(1 for p in all_rounds if p.skipped) - 2
+
         total_earned = total_correct * C.PAYMENT_PER_WORD
+
         return dict(
             total_correct=total_correct,
             total_skipped=total_skipped,
+            total_incorrect=total_incorrect,
             total_earned=total_earned,
         )
 
 
+#page_sequence = [Introduction, Decision, TimeUp, Results]
 page_sequence = [Introduction, SpaceCheck, Comprehension, Ready, Decision, TimeUp, Results]

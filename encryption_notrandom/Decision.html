@@ -9,23 +9,49 @@
 
     <table class="table table-bordered text-center">
         <tr>
-            {{ for letter, number in top_row }}<td><b>{{ letter }}</b></td>{{ endfor }}
+            {{ for letter, number in top_row }}
+                <td><b>{{ letter }}</b></td>
+            {{ endfor }}
         </tr>
         <tr>
-            {{ for letter, number in top_row }}<td>{{ number }}</td>{{ endfor }}
+            {{ for letter, number in top_row }}
+                <td>{{ number }}</td>
+            {{ endfor }}
         </tr>
         <tr>
-            {{ for letter, number in bottom_row }}<td><b>{{ letter }}</b></td>{{ endfor }}
+            {{ for letter, number in bottom_row }}
+                <td><b>{{ letter }}</b></td>
+            {{ endfor }}
         </tr>
         <tr>
-            {{ for letter, number in bottom_row }}<td>{{ number }}</td>{{ endfor }}
+            {{ for letter, number in bottom_row }}
+                <td>{{ number }}</td>
+            {{ endfor }}
         </tr>
     </table>
 
-    {{ formfields }}
+    {{ formfield 'answer' }}
+
+    <input type="hidden" name="skip_clicked" id="id_skip_clicked" value="False">
 
     <p>
-        <button class="btn btn-primary" name="skipped" value="False">Submit answer</button>
-        <button class="btn btn-secondary" name="skipped" value="True">Skip this word</button>
+        <button
+            type="submit"
+            class="btn btn-primary"
+            onclick="document.getElementById('id_skip_clicked').value='False';"
+        >
+            Submit answer
+        </button>
+
+        <button
+            type="submit"
+            class="btn btn-secondary"
+            onclick="
+                document.getElementById('id_skip_clicked').value='True';
+                document.querySelector('[name=answer]').value='';
+            "
+        >
+            Skip this word
+        </button>
     </p>
 {{ endblock }}

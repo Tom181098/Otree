@@ -71,7 +71,6 @@ class Player(BasePlayer):
         widget=widgets.RadioSelect,
     )
 
-
 def creating_session(subsession: Subsession):
     subsession.group_randomly()
 
@@ -85,7 +84,6 @@ class Introduction(Page):
 class Decision(Page):
     form_model = 'player'
     form_fields = ['tickets']
-
 
 class ResultsWaitPage(WaitPage):
     @staticmethod

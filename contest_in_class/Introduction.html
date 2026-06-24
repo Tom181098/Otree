@@ -1,0 +1,37 @@
+{{ block title }}
+    Experiment #1: Chosen-Effort Contest — Instructions
+{{ endblock }}
+
+{{ block content }}
+    <p>
+        In this part of the experiment, you will be paired with another participant.
+        Both of you will take part in <b>{{ C.NUM_ROUNDS }} rounds</b> of a decision task.
+        You will be randomly matched with another participant in each round.
+    </p>
+    <p>
+        In each round, both of you will each be given an endowment of <b>{{ C.ENDOWMENT }}</b>.
+        Each ticket costs <b>{{ C.TICKET_COST }}</b>. You keep any endowment you do not spend.
+    </p>
+    <p>
+        You and your partner simultaneously choose how many tickets to purchase.
+        The prize of <b>{{ C.PRIZE }}</b> will be awarded to the participant who purchases the
+        <b>greatest number of tickets</b>. For example, if you purchase 3 tickets and your
+        partner purchases 2, you receive the full <b>{{ C.PRIZE }}</b> while your partner
+        receives nothing.
+    </p>
+    <p>
+        If you and your partner purchase the <b>same</b> number of tickets, the prize is
+        divided equally (you each receive £4). This also applies if neither of you purchases
+        any tickets.
+    </p>
+    <p>
+        Your payoff = {{ C.ENDOWMENT }} − ({{ C.TICKET_COST }} × tickets you buy) +
+        the prize you receive.
+    </p>
+    <p>
+        At the end, <b>1 of the {{ C.NUM_ROUNDS }} rounds</b> is chosen at random to pay you.
+        You receive feedback after each round.
+    </p>
+
+    {{ next_button }}
+{{ endblock }}
