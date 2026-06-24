@@ -1,0 +1,19 @@
+{{ block title }}
+    Round {{ player.round_number }}: Purchase Tickets
+{{ endblock }}
+
+{{ block content }}
+    <p>
+        You have an endowment of <b>{{ C.ENDOWMENT }}</b>.
+        Each ticket costs <b>{{ C.TICKET_COST }}</b>.
+    </p>
+    <p>
+        You are competing with one other participant for a prize of
+        <b>{{ C.PRIZE }}</b>. The more tickets you buy, the higher your chance of winning the
+        whole prize — but one winner is chosen at random, so winning is never guaranteed.
+    </p>
+
+    {{ formfields }}
+
+    {{ next_button }}
+{{ endblock }}

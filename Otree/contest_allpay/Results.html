@@ -1,0 +1,14 @@
+{{ block title }}
+    Round {{ player.round_number }}: Results
+{{ endblock }}
+
+{{ block content }}
+    <p>You purchased <b>{{ player.tickets }}</b> tickets.</p>
+    <p>Together, you and your partner purchased <b>{{ group.total_tickets }}</b> tickets in total.</p>
+
+    <p>The prize you received this round: <b>{{ player.prize }}</b></p>
+
+    <p>Your payoff this round: <b>{{ player.payoff }}</b></p>
+
+    {{ next_button }}
+{{ endblock }}
